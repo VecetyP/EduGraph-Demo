@@ -4,6 +4,10 @@ An interactive, premium analytics dashboard built with raw HTML, CSS, and JavaSc
 
 This project was designed as a rapid high-fidelity prototype and interactive pitch deck for an upcoming hackathon, demonstrating a streamlined educational metrics visualization dashboard.
 
+## 🚀 Live Demo
+You can view and interact with the live dashboard prototype here:
+**[EduGraph Demo Live Dashboard](https://vecetyp.github.io/EduGraph-Demo/)**
+
 ## ✨ Features
 - **Dynamic Charting:** Interactive visualizations showing progress tracking and analytics.
 - **Responsive Layout:** Optimized for both mobile and desktop viewports.
