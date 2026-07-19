@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE configurations
+.vscode/
+*.code-workspace
+
+# Ignore local Obsidian notes and logs
+*.md
+Handoffs/

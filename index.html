@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduGraph - A visual academic performance dashboard for teachers using math-knowledge graphs to track understanding, generate personalized teaching roadmaps, and compile official progress reports.">
+    <title>EduGraph | Teacher Knowledge-Graph Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animated Glows -->
+    <div class="bg-glow bg-glow-1" id="glow-1"></div>
+    <div class="bg-glow bg-glow-2" id="glow-2"></div>
+    <div class="bg-glow bg-glow-3" id="glow-3"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2>EduGraph</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" id="btn-dashboard" data-target="dashboard-view">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Class Dashboard</span>
+                </button>
+                <button class="nav-btn" id="btn-syllabus" data-target="syllabus-view">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Course Syllabus</span>
+                </button>
+                <button class="nav-btn" id="btn-students" data-target="student-view">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Student Profiles</span>
+                </button>
+                <button class="nav-btn" id="btn-assignments" data-target="assignments-view">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>Assignments</span>
+                </button>
+                <button class="nav-btn" id="btn-exams" data-target="exams-view">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Exams</span>
+                </button>
+                <button class="nav-btn" id="btn-gradebook" data-target="gradebook-view">
+                    <i class="fa-solid fa-table"></i>
+                    <span>Gradebook Grid</span>
+                </button>
+                <button class="nav-btn" id="btn-reports" data-target="reports-view">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Admin Reports</span>
+                </button>
+                <button class="nav-btn" id="btn-guide" data-target="guide-view">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Intervention Planner</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="class-selector-wrapper">
+                    <label for="class-select"><i class="fa-solid fa-school"></i> Active Class</label>
+                    <select id="class-select" class="class-dropdown">
+                        <option value="math-9a">Algebra & Calculus 9-A</option>
+                        <option value="math-9b" disabled>Algebra Honors 9-B (Offline)</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">TR</div>
+                    <div class="user-info">
+                        <span class="user-name">Teacher Roy</span>
+                        <span class="user-role">Math Department Lead</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-container">
+            <!-- Global Header -->
+            <header class="app-header">
+                <div class="header-welcome">
+                    <h1 id="view-title">Classroom Diagnostics</h1>
+                    <p class="text-secondary" id="view-subtitle">Overview of student mastery and conceptual blockers.</p>
+                </div>
+                <!-- Global Metrics Grid -->
+                <div class="header-metrics">
+                    <div class="metric-mini-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Class Average</span>
+                            <span class="metric-value text-glow-green" id="global-class-avg">68.2%</span>
+                        </div>
+                        <div class="metric-icon green"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <div class="metric-mini-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Alert Level</span>
+                            <span class="metric-value text-glow-red" id="global-alert-level">HIGH</span>
+                        </div>
+                        <div class="metric-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="metric-mini-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Struggling Kids</span>
+                            <span class="metric-value text-glow-yellow" id="global-struggling-count">3 / 5</span>
+                        </div>
+                        <div class="metric-icon yellow"><i class="fa-solid fa-user-minus"></i></div>
+                    </div>
+                    <div class="metric-mini-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Curriculum Pacing</span>
+                            <span class="metric-value text-glow-green" id="global-pacing-status">+6.4 Wks</span>
+                        </div>
+                        <div class="metric-icon green" id="global-pacing-icon"><i class="fa-solid fa-business-time"></i></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div class="view-content">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section class="view-section active" id="dashboard-view">
+                    <div class="view-grid grid-main">
+                        <!-- Left Panel: Interactive Graph -->
+                        <div class="glass-card panel-graph">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Class Curriculum Map</h3>
+                                    <p class="text-secondary">Prerequisite flow showing class-wide average mastery percentages.</p>
+                                </div>
+                                <div class="panel-actions" style="display:flex; align-items:center; gap:16px;">
+                                    <div class="legend" style="margin-right:4px;">
+                                        <span class="legend-item"><span class="legend-dot green"></span> ≥80%</span>
+                                        <span class="legend-item"><span class="legend-dot yellow"></span> 60-79%</span>
+                                        <span class="legend-item"><span class="legend-dot red"></span> &lt;60%</span>
+                                    </div>
+                                    <button class="btn btn-glow" id="btn-preclass-brief" style="padding: 6px 12px; font-size: 0.78rem; display: flex; align-items: center; gap: 6px;">
+                                        <i class="fa-solid fa-bolt"></i> Pre-Class Briefing
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- SVG GRAPH WRAPPER -->
+                            <div class="graph-wrapper" id="class-graph-container">
+                                <svg id="class-graph" viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid meet">
+                                    <!-- Dynamic content will be injected by JavaScript -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Diagnostics & Gaps -->
+                        <div class="glass-card panel-sidebar">
+                            <div class="panel-header">
+                                <h3 id="sidebar-panel-title">Curriculum Interventions</h3>
+                            </div>
+                            <div class="scroll-content">
+                                <!-- A. Default View (Overview stats) -->
+                                <div id="dashboard-sidebar-default">
+                                    <!-- Top Weaknesses -->
+                                    <div class="diagnostic-section">
+                                        <h4 class="section-title"><i class="fa-solid fa-skull-crossbones text-red"></i> Critical Gaps (Averages)</h4>
+                                        <div class="gap-list" id="class-gap-list">
+                                            <!-- Loaded dynamically -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Student Warning List -->
+                                    <div class="diagnostic-section">
+                                        <h4 class="section-title"><i class="fa-solid fa-bell text-yellow"></i> Students Requiring Support</h4>
+                                        <div class="student-alert-list" id="student-alert-list">
+                                            <!-- Loaded dynamically -->
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1.5 COURSE SYLLABUS VIEW -->
+                <section class="view-section" id="syllabus-view">
+                    <div class="view-grid grid-syllabus">
+                        <!-- Left Panel: Syllabus Timeline / Topic List -->
+                        <div class="glass-card panel-syllabus-list">
+                            <div class="panel-header border-bottom">
+                                <div>
+                                    <h3>Curriculum Timeline</h3>
+                                    <p class="text-secondary">Sequence of taught and planned topics in order of difficulty.</p>
+                                </div>
+                            </div>
+                            <!-- Syllabus Pacing Gauge -->
+                            <div class="syllabus-pacing-card" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 20px; background: rgba(255, 255, 255, 0.01); flex-shrink: 0;">
+                                <div class="pacing-gauge-wrapper" style="width: 72px; height: 72px; flex-shrink: 0; position: relative;">
+                                    <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg); display: block;">
+                                        <!-- Background track -->
+                                        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"></circle>
+                                        <!-- Active progress arc -->
+                                        <circle id="pacing-gauge-circle" cx="50" cy="50" r="40" fill="none" stroke="var(--green-base)" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" style="transition: stroke-dashoffset 0.8s ease, stroke 0.3s ease; filter: drop-shadow(0 0 4px var(--green-glow));"></circle>
+                                    </svg>
+                                    <div id="pacing-gauge-percentage" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: #fff;">
+                                        0%
+                                    </div>
+                                </div>
+                                <div class="pacing-text-details" style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; overflow: hidden;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                        <span style="font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="pacing-title">Calculating...</span>
+                                        <span id="pacing-delta-badge" class="submission-status-badge status-submitted" style="font-size: 0.65rem; padding: 1px 6px; flex-shrink: 0; font-weight: 600;">+0.0 Wks</span>
+                                    </div>
+                                    <p id="pacing-description" class="text-secondary" style="font-size: 0.72rem; line-height: 1.35; margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                                        Pacing calculation is loading...
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="syllabus-timeline-list" style="padding: 16px; display: flex; flex-direction: column; gap: 4px;">
+                                <!-- Populate dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Topic Details & Configuration -->
+                        <div class="glass-card panel-syllabus-detail" style="height: 100%;">
+                            <div class="panel-header border-bottom">
+                                <div id="syllabus-detail-header-info">
+                                    <h3 id="syllabus-detail-title">Topic Overview</h3>
+                                    <p class="text-secondary" id="syllabus-detail-subtitle">Select a topic from the timeline to view curriculum specifications.</p>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="syllabus-detail-content" style="position: relative;">
+                                <div class="empty-state" id="syllabus-empty-state">
+                                    <i class="fa-solid fa-book empty-icon"></i>
+                                    <h4>No Topic Selected</h4>
+                                    <p class="text-secondary">Select any topic from the syllabus timeline on the left to examine learning objectives, prerequisite flows, and linked assignments.</p>
+                                </div>
+                                
+                                <div class="syllabus-detail-view hidden" id="syllabus-detail-view" style="display: flex; flex-direction: column; gap: 20px;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <span class="mastery-score-badge" id="syllabus-detail-tag" style="font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 12px;">ARI</span>
+                                            <h2 id="syllabus-detail-name" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: #fff;">Arithmetic</h2>
+                                        </div>
+                                        <span class="submission-status-badge" id="syllabus-detail-status" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;">Taught</span>
+                                    </div>
+
+                                    <div class="diagnostic-section" style="margin-bottom: 0;">
+                                        <h4 class="section-title" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-circle-info text-glow-blue"></i> Conceptual Description</h4>
+                                        <p id="syllabus-detail-desc" class="text-secondary" style="font-size: 0.88rem; line-height: 1.5;"></p>
+                                    </div>
+
+                                    <div class="diagnostic-section" style="margin-bottom: 0;">
+                                        <h4 class="section-title" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-sitemap text-muted"></i> Dependency Connections</h4>
+                                        <div class="glass-panel" style="padding: 12px 14px; border-radius: var(--radius-md); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; background: rgba(255, 255, 255, 0.015); border: 1px solid var(--border-color);">
+                                            <div><span class="text-secondary" style="font-weight: 500;">Prerequisites:</span> <span id="syllabus-detail-prereqs" style="color: #fff; font-weight: 600;">None</span></div>
+                                            <div style="border-top: 1px solid rgba(255, 255, 255, 0.04); padding-top: 8px;"><span class="text-secondary" style="font-weight: 500;">Required for:</span> <span id="syllabus-detail-downstream" style="color: #fff; font-weight: 600;">Pre-Algebra</span></div>
+                                            <div style="border-top: 1px solid rgba(255, 255, 255, 0.04); padding-top: 8px;"><span class="text-secondary" style="font-weight: 500;">Estimated Duration:</span> <span id="syllabus-detail-duration" style="color: #fff; font-weight: 600;">2 Weeks</span></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="diagnostic-section" style="margin-bottom: 0;">
+                                        <h4 class="section-title" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-lightbulb text-yellow"></i> Learning Objectives & Guidance</h4>
+                                        <div class="step-tip-box" style="padding: 12px 14px; font-size: 0.8rem; border-color: rgba(245, 158, 11, 0.2);">
+                                            <p id="syllabus-detail-guidance" style="line-height: 1.5; color: var(--text-secondary);"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="diagnostic-section" style="margin-bottom: 0;">
+                                        <h4 class="section-title" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;"><i class="fa-solid fa-clipboard-list text-muted"></i> Topic Assignments</h4>
+                                        <div id="syllabus-detail-assignments" style="display: flex; flex-direction: column; gap: 8px;">
+                                            <!-- Dynamic assignments -->
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 10px; display: flex; gap: 12px; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 16px;">
+                                        <button class="btn btn-outline" id="syllabus-btn-toggle-taught" style="flex: 1; justify-content: center; gap: 8px; display: flex; align-items: center; border-color: rgba(255,255,255,0.1); color: #fff;">
+                                            <i class="fa-solid fa-eye-slash"></i> Mark as Untaught
+                                        </button>
+                                        <button class="btn btn-glow" id="syllabus-btn-remediation" style="flex: 1; justify-content: center; gap: 8px; display: flex; align-items: center;">
+                                            <i class="fa-solid fa-print"></i> Printable Handout Template
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. STUDENT PROFILES VIEW -->
+                <section class="view-section" id="student-view">
+                    <div class="view-grid grid-student">
+                        <!-- Left Panel: Student Selection & Graph -->
+                        <div class="glass-card panel-student-list">
+                            <div class="panel-header border-bottom">
+                                <div>
+                                    <h3>Student Roster</h3>
+                                    <p class="text-secondary">Select a student to view their personal performance graph.</p>
+                                </div>
+                            </div>
+                            <div class="student-roster" id="student-roster">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Center Panel: Individual Graph -->
+                        <div class="glass-card panel-student-graph">
+                            <div class="panel-header">
+                                <div>
+                                    <h3 id="student-graph-title">Alex Rivera's Knowledge Graph</h3>
+                                    <p class="text-secondary">Dashed connections indicate broken pipelines due to unmastered prerequisites.</p>
+                                </div>
+                                <button class="btn btn-primary" id="btn-quick-guide-go">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Study Guide
+                                </button>
+                            </div>
+                            <div class="graph-wrapper" id="student-graph-container">
+                                <svg id="student-graph" viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid meet">
+                                    <!-- Dynamic content will be injected by JavaScript -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Node/Topic Diagnostic Checklist -->
+                        <div class="glass-card panel-student-details">
+                            <div class="panel-header">
+                                <h3 id="student-details-title">Mastery Insights</h3>
+                            </div>
+                            <div class="scroll-content" id="student-details-scroll">
+                                <div class="overall-progress-card">
+                                    <div class="progress-info">
+                                        <span>Curriculum Completion</span>
+                                        <strong id="student-complete-percent">80%</strong>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="student-complete-bar" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="topic-mastery-list" id="student-topic-mastery-list">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. ADMIN REPORTS VIEW -->
+                <section class="view-section" id="reports-view">
+                    <div class="report-controls-bar glass-card">
+                        <div class="report-filters">
+                            <div class="filter-group">
+                                <label for="report-type">Report Template</label>
+                                <select id="report-type">
+                                    <option value="admin-monthly">School Board Monthly Assessment Report</option>
+                                    <option value="parent-overall" disabled>Parent-Teacher Progress Report (Offline)</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="report-period">Assessment Period</label>
+                                <select id="report-period">
+                                    <option value="mid-july">Mid-July 2026 Checkpoint</option>
+                                    <option value="final-june">June 2026 Final Exam</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-glow" id="btn-print-report"><i class="fa-solid fa-print"></i> Export / Print PDF</button>
+                    </div>
+
+                    <div class="report-paper-container">
+                        <div class="report-paper" id="report-paper-content">
+                            <!-- Report paper contents populated dynamically -->
+                            <div class="report-header">
+                                <div class="school-logo">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+                                <div class="school-details">
+                                    <h2>Ideaopolis Academy</h2>
+                                    <p>Department of Mathematics | Academic Year 2025-2026</p>
+                                </div>
+                            </div>
+
+                            <div class="report-title-section">
+                                <h1 class="report-main-title">Academic Intervention & Curriculum Diagnostics Report</h1>
+                                <div class="report-meta">
+                                    <span><strong>Course:</strong> Math 9-A (Algebra & Calculus)</span>
+                                    <span><strong>Date:</strong> July 17, 2026</span>
+                                    <span><strong>Prepared by:</strong> Teacher Roy, Lead Coordinator</span>
+                                </div>
+                            </div>
+
+                            <div class="report-divider"></div>
+
+                            <div class="report-body">
+                                <h3>1. Executive Summary</h3>
+                                <p>This diagnostic assessment compiles performance metrics from the active class roster of 5 students across 10 core mathematical milestones (from foundational Arithmetic up to introductory Differential Calculus). Individual academic scores have been integrated via a directional knowledge-graph mapping prerequisite dependencies. The analysis isolates critical conceptual bottlenecks causing structural failures in advanced units.</p>
+
+                                <h3>2. Overall Cohort Diagnostics</h3>
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Topic Code</th>
+                                            <th>Subject / Concept Area</th>
+                                            <th>Prerequisites</th>
+                                            <th>Class Avg</th>
+                                            <th>Cohort Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="report-cohort-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+
+                                <h3>3. High-Alert Intervention Pipeline</h3>
+                                <p>The following students are experiencing critical blockers where key prerequisite scores fall below the 60% threshold, rendering downstream learning (e.g. Limits, Derivatives) mathematically unviable. Targeted remediation is required immediately.</p>
+                                <div class="report-alerts-box" id="report-student-alerts">
+                                    <!-- Loaded dynamically -->
+                                </div>
+
+                                <h3>4. Recommended Action Policy</h3>
+                                <div class="report-recommendations">
+                                    <ul>
+                                        <li><strong>Foundational Recovery:</strong> Allocate 2 hours of weekly tutoring specifically targeting <em>Quadratic Equations</em> and <em>Systems of Equations</em> for the students flagged in High-Alert. These concepts represent the primary pivot blocker for calculus.</li>
+                                        <li><strong>Differential Calculus (Topic 10) Suspension:</strong> For students Chloe Chen and Marcus Vance, defer further integration of Topic 10 until prerequisite modules (Topic 5 & 6) reach a verified score of ≥65%.</li>
+                                        <li><strong>Classroom Adjustments:</strong> Convert next Friday's calculus lab into an algebraic remediation workshop focusing on factoring methods (critical for Quadratic solving and Limits calculus).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="report-footer">
+                                <div class="signature-line">
+                                    <div class="sig-wrapper">
+                                        <div class="sig-space"></div>
+                                        <span>Teacher Roy, Department Lead</span>
+                                    </div>
+                                    <div class="sig-wrapper">
+                                        <div class="sig-space"></div>
+                                        <span>Academic Director, Ideaopolis Academy</span>
+                                    </div>
+                                </div>
+                                <p class="confidential-tag">CONFIDENTIAL - FOR INTERNAL ADMINISTRATIVE USE ONLY</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. INTERVENTION PLANNER VIEW -->
+                <section class="view-section" id="guide-view">
+                    <div class="view-grid grid-planner">
+                        <!-- Left Selector -->
+                        <div class="glass-card panel-planner-config">
+                            <div class="panel-header border-bottom">
+                                <div>
+                                    <h3>AI Guide Builder</h3>
+                                    <p class="text-secondary">Generate a customized, prerequisite-reversing study roadmap for a specific student.</p>
+                                </div>
+                            </div>
+                            <div class="scroll-content" style="display: flex; flex-direction: column; gap: 24px; height: 100%;">
+                                <div class="planner-form" style="margin-top: 0; margin-bottom: 0;">
+                                    <div class="form-group">
+                                        <label for="planner-student-select">Select Student</label>
+                                        <select id="planner-student-select" class="form-input">
+                                            <!-- Loaded dynamically -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="margin-top: 16px;">
+                                        <label for="planner-topic-select">Goal Concept to Unlock</label>
+                                        <select id="planner-topic-select" class="form-input">
+                                            <!-- Loaded dynamically -->
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-glow w-100" id="btn-generate-plan" style="margin-top: 24px;">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Compute Remediation Guide
+                                    </button>
+                                </div>
+                                
+                                <!-- Topic Description Box -->
+                                <div class="planner-topic-desc glass-panel" id="planner-topic-desc-box" style="margin-top: auto; background: rgba(255, 255, 255, 0.015); border-color: rgba(255, 255, 255, 0.04);">
+                                    <h4 id="planner-desc-title">Derivatives</h4>
+                                    <p id="planner-desc-text" class="text-secondary">Differentiation rules, tangent lines, optimization, and applications of calculus.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Output Pane -->
+                        <div class="glass-card panel-planner-output">
+                            <div class="panel-header">
+                                <h3>Adaptive Intervention Plan</h3>
+                                <div class="plan-actions" style="display:flex; gap:10px;">
+                                    <button class="btn btn-outline" id="btn-copy-guide" disabled><i class="fa-solid fa-copy"></i> Copy to Clipboard</button>
+                                    <button class="btn btn-glow" id="btn-print-handout-planner" style="display:flex; align-items:center; gap:6px;" disabled><i class="fa-solid fa-print"></i> Print Handout</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic Generating Overlay / Loader -->
+                            <div class="plan-loader-overlay hidden" id="plan-loader">
+                                <div class="loader-spinner"></div>
+                                <p>Running topological dependency graph traversal...</p>
+                                <span class="loader-status">Isolating red-node dependencies...</span>
+                            </div>
+
+                            <!-- Plan Container -->
+                            <div class="scroll-content plan-output-wrapper" id="plan-output-container">
+                                <div class="empty-state" id="plan-empty-state">
+                                    <i class="fa-solid fa-wand-magic-sparkles empty-icon"></i>
+                                    <h4>No Guide Generated Yet</h4>
+                                    <p class="text-secondary">Configure the student and goal concept on the left, then click "Compute Remediation Guide" to dynamically synthesize a customized, step-by-step learning roadmap.</p>
+                                </div>
+
+                                <div class="plan-results hidden" id="plan-results">
+                                    <!-- Dynamic content populated by JS -->
+                                    <div class="plan-hero-header">
+                                        <div class="plan-badge">AI Intervention Plan</div>
+                                        <h2 id="plan-hero-title">Target: Derivatives for Chloe Chen</h2>
+                                        <p id="plan-hero-subtitle" class="text-secondary">Synthesized roadmap focusing on resolving 4 critical prerequisite blockers.</p>
+                                    </div>
+                                    
+                                    <!-- Visual Roadmap Row -->
+                                    <div class="roadmap-visual-row">
+                                        <h4>Remediation Sequence Pathway</h4>
+                                        <div class="roadmap-timeline" id="plan-timeline">
+                                            <!-- Dynamically generated timeline nodes -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Step-by-Step Details -->
+                                    <div class="remediation-steps" id="plan-steps-list">
+                                        <!-- Dynamically generated steps -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ASSIGNMENTS VIEW -->
+                <section class="view-section" id="assignments-view">
+                    <div class="view-grid grid-assignments">
+                        <!-- Left Panel: Assignment Directory -->
+                        <div class="glass-card panel-assignments-list">
+                            <div class="panel-header border-bottom">
+                                <div>
+                                    <h3>Assignments Directory</h3>
+                                    <p class="text-secondary">Select an assignment to view and edit student grades.</p>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="assignments-roster" style="padding: 16px;">
+                                <!-- Loaded dynamically: grouped by topic -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Grading Sheet -->
+                        <div class="glass-card panel-assignment-grading">
+                            <div class="panel-header border-bottom">
+                                <div id="grading-header-info">
+                                    <h3 id="grading-title">Select an Assignment</h3>
+                                    <p class="text-secondary" id="grading-subtitle">Choose an item from the left directory to open the gradebook.</p>
+                                </div>
+                                <div class="panel-actions hidden" id="grading-meta-actions">
+                                    <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot green" style="width:8px; height:8px; border-radius:50%; background:var(--green-base);"></span> ≥60% Pass</span>
+                                    <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot red" style="width:8px; height:8px; border-radius:50%; background:var(--red-base);"></span> &lt;60% Fail</span>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="grading-sheet-content">
+                                <div class="empty-state" id="grading-empty-state">
+                                    <i class="fa-solid fa-file-signature empty-icon"></i>
+                                    <h4>No Assignment Selected</h4>
+                                    <p class="text-secondary">Select any homework, quiz, or exam on the left to review student submissions and update academic grades in real-time.</p>
+                                </div>
+                                
+                                <div class="grading-results hidden" id="grading-results">
+                                    <div class="overall-progress-card" style="margin-bottom: 24px; background: rgba(255,255,255,0.015); border: 1px solid var(--border-color);">
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                            <div>
+                                                <span class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase;">Class Average</span>
+                                                <h3 style="font-size: 1.5rem; font-family: var(--font-display); color: #fff; margin-top: 4px;" id="grading-class-avg">82.4%</h3>
+                                            </div>
+                                            <div>
+                                                <span class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase;">Topic Weight</span>
+                                                <h3 style="font-size: 1.5rem; font-family: var(--font-display); color: var(--accent-color); margin-top: 4px;" id="grading-weight">30%</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <table class="grading-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Student Name</th>
+                                                <th>Submission Status</th>
+                                                <th>Grade (%)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="grading-table-body">
+                                            <!-- Loaded dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5.5 EXAMS VIEW -->
+                <section class="view-section" id="exams-view">
+                    <div class="view-grid grid-exams">
+                        <!-- Left Panel: Exam Directory -->
+                        <div class="glass-card panel-exams-list">
+                            <div class="panel-header border-bottom">
+                                <div>
+                                    <h3>Exams Directory</h3>
+                                    <p class="text-secondary">Select an exam to view and edit student grades.</p>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="exams-roster" style="padding: 16px;">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Grading Sheet -->
+                        <div class="glass-card panel-exam-grading">
+                            <div class="panel-header border-bottom">
+                                <div id="exam-grading-header-info">
+                                    <h3 id="exam-grading-title">Select an Exam</h3>
+                                    <p class="text-secondary" id="exam-grading-subtitle">Choose an exam from the left directory to open the gradebook.</p>
+                                </div>
+                                <div class="panel-actions hidden" id="exam-grading-meta-actions">
+                                    <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot green" style="width:8px; height:8px; border-radius:50%; background:var(--green-base);"></span> ≥60% Pass</span>
+                                    <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot red" style="width:8px; height:8px; border-radius:50%; background:var(--red-base);"></span> &lt;60% Fail</span>
+                                </div>
+                            </div>
+                            <div class="scroll-content" id="exam-grading-sheet-content">
+                                <div class="empty-state" id="exam-grading-empty-state">
+                                    <i class="fa-solid fa-file-lines empty-icon"></i>
+                                    <h4>No Exam Selected</h4>
+                                    <p class="text-secondary">Select any exam on the left to review student submissions and update academic grades in real-time.</p>
+                                </div>
+                                
+                                <div class="grading-results hidden" id="exam-grading-results">
+                                    <div class="overall-progress-card" style="margin-bottom: 24px; background: rgba(255,255,255,0.015); border: 1px solid var(--border-color);">
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                            <div>
+                                                <span class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase;">Class Average</span>
+                                                <h3 style="font-size: 1.5rem; font-family: var(--font-display); color: #fff; margin-top: 4px;" id="exam-grading-class-avg">—</h3>
+                                            </div>
+                                            <div>
+                                                <span class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase;">Topic Weight</span>
+                                                <h3 style="font-size: 1.5rem; font-family: var(--font-display); color: var(--accent-color); margin-top: 4px;" id="exam-grading-weight">—</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <table class="grading-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Student Name</th>
+                                                <th>Submission Status</th>
+                                                <th>Grade (%)</th>
+                                            </tr>
+                                         </thead>
+                                         <tbody id="exam-grading-table-body">
+                                             <!-- Loaded dynamically -->
+                                         </tbody>
+                                     </table>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </section>
+
+                 <!-- 5.7 GRADEBOOK GRID VIEW -->
+                 <section class="view-section" id="gradebook-view">
+                     <div class="glass-card" style="height: 100%; display: flex; flex-direction: column;">
+                         <div class="panel-header border-bottom" style="display: flex; justify-content: space-between; align-items: center;">
+                             <div>
+                                 <h3>Gradebook Spreadsheet</h3>
+                                 <p class="text-secondary">Overview of all cohort coursework and final cumulative averages.</p>
+                             </div>
+                             <div class="panel-actions">
+                                 <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot green" style="width:8px; height:8px; border-radius:50%; background:var(--green-base);"></span> ≥60% Pass</span>
+                                 <span class="legend-item" style="font-size:0.8rem; display:flex; align-items:center; gap:6px;"><span class="legend-dot red" style="width:8px; height:8px; border-radius:50%; background:var(--red-base);"></span> &lt;60% Fail</span>
+                             </div>
+                         </div>
+                         <div class="scroll-content" style="padding: 0; overflow: auto; flex-grow: 1;">
+                             <div style="overflow-x: auto; width: 100%;">
+                                 <table class="grading-table" id="gradebook-table" style="margin-top: 0; width: 100%; min-width: 1200px; border-collapse: collapse;">
+                                     <thead>
+                                         <tr id="gradebook-header-row">
+                                             <!-- Generated dynamically -->
+                                         </tr>
+                                     </thead>
+                                     <tbody id="gradebook-table-body">
+                                         <!-- Generated dynamically -->
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
+                     </div>
+                 </section>
+
+             </div>
+         </main>
+    </div>
+
+    <!-- Topic Details Center Modal -->
+    <div class="modal-backdrop hidden" id="topic-modal-backdrop">
+        <div class="modal-card" id="topic-details-modal">
+            <div class="modal-header" style="padding-bottom:16px; border-bottom: 1px solid rgba(255,255,255,0.04); display:flex; justify-content:space-between; align-items:center;">
+                <div class="modal-title-group" style="display:flex; align-items:center; gap:12px;">
+                    <span class="mastery-score-badge bg-green-badge" id="modal-topic-tag" style="font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 12px;">LIN</span>
+                    <h2 id="modal-topic-title" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: #fff;">Linear Equations</h2>
+                </div>
+                <button class="modal-close-btn" id="btn-close-modal" style="background:none; border:none; color:var(--text-secondary); font-size:1.4rem; cursor:pointer; transition:color 0.2s;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="modal-body-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; overflow:hidden; flex-grow:1; margin-top:20px;">
+                <!-- Left Section: Diagnostics & Connections -->
+                <div class="modal-col-left" style="display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden; padding-right:12px;">
+                    <p id="modal-topic-desc" class="text-secondary" style="font-size: 0.85rem; margin-bottom: 20px; line-height: 1.5;"></p>
+                    
+                    <!-- Interactive Taught Status Toggle -->
+                    <div id="modal-toggle-taught-wrapper" style="margin-bottom: 20px;"></div>
+                    
+                    <!-- Class average progress bar -->
+                    <div class="overall-progress-card" style="margin-bottom: 20px; background: rgba(255,255,255,0.015); border: 1px solid var(--border-color); padding: 16px; border-radius: var(--radius-md);">
+                         <div class="progress-info" style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
+                             <span class="text-secondary" id="modal-progress-title">Class Average Mastery</span>
+                             <strong id="modal-topic-avg" style="font-size: 1.15rem; color:#fff;">80.2%</strong>
+                         </div>
+                         <div class="progress-bar-container" style="height: 8px;">
+                             <div class="progress-bar-fill" id="modal-topic-avg-bar" style="width: 80.2%;"></div>
+                         </div>
+                         <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.78rem;">
+                             <span id="modal-topic-passing-count" class="text-secondary">4 / 5 Students Passing</span>
+                             <span id="modal-topic-status" class="text-green" style="font-weight:600; letter-spacing: 0.5px;">OPTIMAL</span>
+                         </div>
+                    </div>
+                    
+                    <!-- Connections -->
+                    <div class="diagnostic-section" style="margin-bottom: 20px;">
+                        <h4 class="section-title" style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px;"><i class="fa-solid fa-sitemap text-muted"></i> Dependency Connections</h4>
+                        <div class="glass-panel" style="padding: 12px 14px; border-radius: var(--radius-md); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; background:rgba(255,255,255,0.01); border:1px solid rgba(255,255,255,0.03);">
+                            <div><span class="text-secondary">Prerequisites:</span> <span id="modal-topic-prereqs" style="color: #fff; font-weight: 500;">Arithmetic</span></div>
+                            <div><span class="text-secondary">Required for:</span> <span id="modal-topic-downstream" style="color: #fff; font-weight: 500;">Systems of Equations, Quadratic Equations</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Struggling Students List -->
+                    <div class="diagnostic-section" style="margin-bottom: 10px;">
+                        <h4 class="section-title" id="modal-struggling-header" style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;"><i class="fa-solid fa-circle-exclamation text-red"></i> Struggling Students (&lt;60%)</h4>
+                        <p class="text-secondary" id="modal-struggling-desc" style="font-size: 0.75rem; margin-bottom: 10px;">Click a student to view their graph details.</p>
+                        <div class="student-alert-list" id="modal-topic-struggling-list">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Section: Assignment Tracker -->
+                <div class="modal-col-right" style="border-left: 1px solid rgba(255,255,255,0.06); padding-left: 24px; overflow-y:auto; overflow-x:hidden; padding-right:12px; display:flex; flex-direction:column;">
+                    <h4 class="section-title" style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:14px;"><i class="fa-solid fa-clipboard-list text-muted"></i> Topic Assignments & Grading</h4>
+                    <div class="modal-assignments-list" id="modal-topic-assignments" style="flex-grow:1; overflow-y:auto; overflow-x:hidden; padding-right:4px;">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pre-Class Briefing Modal -->
+    <div class="modal-backdrop hidden" id="preclass-modal-backdrop">
+        <div class="modal-card" id="preclass-brief-modal" style="max-width: 650px; height: 80vh; max-height: 620px;">
+            <div class="modal-header" style="padding-bottom:16px; border-bottom: 1px solid rgba(255,255,255,0.04); display:flex; justify-content:space-between; align-items:center;">
+                <div class="modal-title-group" style="display:flex; align-items:center; gap:12px;">
+                    <span class="mastery-score-badge" style="font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 12px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); color: var(--accent-color);"><i class="fa-solid fa-bolt"></i> BRIEF</span>
+                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: #fff;">Pre-Class Briefing</h2>
+                </div>
+                <button class="modal-close-btn" id="btn-close-preclass" style="background:none; border:none; color:var(--text-secondary); font-size:1.4rem; cursor:pointer; transition:color 0.2s;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="scroll-content" style="flex-grow:1; margin-top:20px; overflow-y:auto; padding-right:12px;">
+                <!-- 1. What to Teach Today -->
+                <div class="diagnostic-section" style="margin-bottom: 24px;">
+                    <h4 class="section-title" style="font-size:0.85rem; margin-bottom:10px;"><i class="fa-solid fa-graduation-cap text-glow-blue"></i> Suggested Curriculum Target</h4>
+                    <div id="preclass-lesson-target">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- 2. Student Watchlist -->
+                <div class="diagnostic-section" style="margin-bottom: 24px;">
+                    <h4 class="section-title" style="font-size:0.85rem; margin-bottom:10px;"><i class="fa-solid fa-eye text-yellow"></i> Student Watchlist & Reminders</h4>
+                    <div id="preclass-watchlist">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- 3. Compliance & Administrative Checklist -->
+                <div class="diagnostic-section" style="margin-bottom: 10px;">
+                    <h4 class="section-title" style="font-size:0.85rem; margin-bottom:10px;"><i class="fa-solid fa-list-check text-muted"></i> Compliance & Administrative Checklist</h4>
+                    <div id="preclass-checklist">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remediation Handout Print Preview Modal -->
+    <div class="modal-backdrop hidden" id="handout-modal-backdrop">
+        <div class="modal-card" id="handout-modal" style="max-width: 800px; height: 90vh; max-height: 800px; background: #fff; color: #1e293b; padding: 0; display:flex; flex-direction:column;">
+            <!-- Header controls (hidden on print) -->
+            <div class="modal-header print-hide" style="padding: 16px 24px; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0;">Worksheet Print Preview</h3>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-glow" id="btn-print-handout-trigger" style="padding: 6px 14px; font-size:0.8rem; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-print"></i> Print Worksheet
+                    </button>
+                    <button class="btn btn-outline" id="btn-close-handout" style="padding: 6px 12px; font-size:0.8rem; border-color:rgba(255,255,255,0.1); color:#fff; cursor:pointer;">Close</button>
+                </div>
+            </div>
+            <!-- Printable Area -->
+            <div id="handout-print-area" style="flex-grow:1; overflow-y:auto; padding: 40px; font-family: 'Outfit', sans-serif; background: #fff;">
+                <!-- Populated Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
