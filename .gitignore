@@ -9,4 +9,5 @@ desktop.ini
 
 # Ignore local Obsidian notes and logs
 *.md
+!README.md
 Handoffs/
