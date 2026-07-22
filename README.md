@@ -6,6 +6,9 @@ This project was designed as an interactive prototype for an upcoming hackathon,
 You can view and interact with the live dashboard prototype here:
 **[EduGraph Demo Live Dashboard](https://vecetyp.github.io/EduGraph-Demo/)**
 
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/6d0bf543-9731-47a9-b1bf-6a8e726c5e03" />
+
+
 ## Features
 - **Dynamic Charting:** Interactive visualizations showing progress tracking and analytics.
 - **Fast and Lightweight:** Zero-dependencies frontend built with pure web technologies.
