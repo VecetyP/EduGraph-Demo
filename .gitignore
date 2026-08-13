@@ -11,3 +11,4 @@ desktop.ini
 *.md
 !README.md
 Handoffs/
+node_modules

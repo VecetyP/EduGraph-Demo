@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-10T00:00:00+07:00",
+  "title": "Design System: EduGraph",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Planning Desk Paper", "canonical": "#f3f5f8" },
+      "surface": { "role": "neutral", "displayName": "White Work Surface", "canonical": "#ffffff" },
+      "surface-inset": { "role": "neutral", "displayName": "Ruled Inset Band", "canonical": "#f7f8fb" },
+      "ink": { "role": "neutral", "displayName": "Slate Ink", "canonical": "#1c2030" },
+      "ink-secondary": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#4b5563" },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#7a8496" },
+      "hairline": { "role": "neutral", "displayName": "Desk Hairline", "canonical": "#e6e8ee" },
+      "accent": { "role": "primary", "displayName": "Route Indigo", "canonical": "#4057c8" },
+      "accent-soft": { "role": "primary", "displayName": "Route Indigo Wash", "canonical": "#eef2ff" },
+      "status-green": { "role": "success", "displayName": "Mastery Green", "canonical": "#16a34a" },
+      "status-green-soft": { "role": "success", "displayName": "Mastery Green Wash", "canonical": "#dcfce7" },
+      "status-amber": { "role": "warning", "displayName": "Attention Amber", "canonical": "#b45309" },
+      "status-amber-soft": { "role": "warning", "displayName": "Attention Amber Wash", "canonical": "#fef3c7" },
+      "status-red": { "role": "danger", "displayName": "Intervention Red", "canonical": "#dc2626" },
+      "status-red-soft": { "role": "danger", "displayName": "Intervention Red Wash", "canonical": "#fee2e2" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Thai Display", "purpose": "Page titles, teacher brief, report headings." },
+      "body": { "displayName": "Operational Body", "purpose": "Tables, labels, dense dashboard copy." },
+      "label": { "displayName": "Compact Label", "purpose": "Metrics, chips, table headers." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 1px rgba(16,24,40,0.035), 0 12px 28px -22px rgba(16,24,40,0.2)", "purpose": "Operational white surfaces." },
+      { "name": "paper", "value": "0 2px 8px rgba(16,24,40,0.06), 0 28px 60px -28px rgba(16,24,40,0.28)", "purpose": "Formal report paper only." }
+    ],
+    "motion": [
+      { "name": "state", "value": "0.15s ease", "purpose": "Small hover/focus state changes." },
+      { "name": "progress", "value": "0.6s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Progress bar fill." },
+      { "name": "entrance", "value": "0.3s ease-out", "purpose": "Single page-load fade." }
+    ],
+    "breakpoints": [
+      { "name": "tablet-shell", "value": "1180px" },
+      { "name": "mobile", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Teacher Brief",
+      "kind": "section",
+      "description": "Pre-class action band: the next teaching move plus direct actions.",
+      "classes": ["teacher-brief", "teacher-brief-main", "teacher-brief-actions"]
+    },
+    {
+      "name": "Knowledge Graph Panel",
+      "kind": "card",
+      "description": "Large graph-first panel with route context and status-colored nodes.",
+      "classes": ["panel-graph", "dashboard-graph", "map-context-row"]
+    },
+    {
+      "name": "Intervention Panel",
+      "kind": "panel",
+      "description": "Inset paper panel for weakest topics and Focus Queue rows.",
+      "classes": ["panel-sidebar", "diagnostic-section", "gap-card", "alert-card"]
+    },
+    {
+      "name": "Action Tile",
+      "kind": "link",
+      "description": "Post-diagnosis workflow tile for students, gradebook, and reports.",
+      "classes": ["action-tile"]
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "description": "Thai-first compact course navigation with active indigo-soft state.",
+      "classes": ["sidebar", "sidebar-course-card", "nav-btn"]
+    }
+  ],
+  "narrative": {
+    "northStar": "Teacher Planning Desk",
+    "overview": "EduGraph is an operate-mode classroom dashboard. The first viewport should tell a teacher what to reteach, who needs help, and what to do next. The graph is the signature instrument; surrounding UI uses paper, ink, ruled bands, compact controls, and Thai-first labels.",
+    "keyCharacteristics": [
+      "Large class knowledge graph in the first viewport.",
+      "Pre-class teacher brief with immediate actions.",
+      "Focus Queue and intervention cards use status color with text.",
+      "Indigo is reserved for active route, navigation, and primary actions.",
+      "No decorative AI language, dark glass, glow, or gradient text."
+    ],
+    "rules": [
+      { "name": "Graph First", "body": "The graph owns the diagnostic surface; cards explain what to do next.", "section": "layout" },
+      { "name": "Demo Honesty", "body": "Mock generation and synthetic data are called สาธิต, not marketed as production intelligence.", "section": "copy" },
+      { "name": "Scarce Indigo", "body": "Indigo is for route, active state, and primary action only.", "section": "colors" }
+    ],
+    "dos": [
+      "Use direct Thai labels for teacher workflows.",
+      "Keep status paired with text and icons.",
+      "Stack mobile sections instead of shrinking dense data.",
+      "Preserve formal report-paper styling."
+    ],
+    "donts": [
+      "Do not use generic AI-dashboard cards or hype copy.",
+      "Do not reintroduce glass, neon glow, or gradient text.",
+      "Do not let shared metrics ignore the selected section."
+    ]
+  }
+}
